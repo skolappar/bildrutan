@@ -33,27 +33,8 @@ function snap(v, pts, tol) {
 
 /* ---------- Kotten (samma figur som i hela familjen) ---------- */
 function kotten(uttryck) {
-  const mun = {
-    glad: 'M40 62 q20 16 40 0', tanker: 'M44 64 q16 8 32 -2',
-    hejar: 'M38 60 q22 22 44 0', firar: 'M36 58 q24 26 48 0',
-    nyfiken: 'M46 64 a10 10 0 0 0 20 0'
-  }[uttryck] || 'M40 62 q20 16 40 0';
-  const blick = uttryck === 'tanker' ? 'translate(-4,-3)' : uttryck === 'nyfiken' ? 'translate(4,2)' : '';
-  return `<svg viewBox="0 0 120 120" role="img" aria-label="Kotten">
-    <ellipse cx="60" cy="46" rx="30" ry="34" fill="#8A5A33"/>
-    <ellipse cx="60" cy="40" rx="24" ry="26" fill="#A97245"/>
-    <path d="M30 30 q6 -18 20 -14 q-2 12 -8 18z" fill="#8A5A33"/>
-    <path d="M90 30 q-6 -18 -20 -14 q2 12 8 18z" fill="#8A5A33"/>
-    <circle cx="60" cy="86" r="20" fill="#8A5A33"/>
-    <circle cx="60" cy="84" r="16" fill="#A97245"/>
-    <g transform="${blick}">
-      <circle cx="48" cy="44" r="9" fill="#fff"/><circle cx="72" cy="44" r="9" fill="#fff"/>
-      <circle cx="48" cy="45" r="4.6" fill="#2C2A26"/><circle cx="72" cy="45" r="4.6" fill="#2C2A26"/>
-    </g>
-    <circle cx="36" cy="58" r="4" fill="#E7A98F" opacity=".7"/>
-    <circle cx="84" cy="58" r="4" fill="#E7A98F" opacity=".7"/>
-    <path d="${mun}" stroke="#5C3A20" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </svg>`;
+  /* Åk 7–9: no Kotten figure (skolappar's guide); only the site's home button in the corner. */
+  return '';
 }
 
 /* ---------- canvas ---------- */
@@ -72,39 +53,21 @@ function layout() {
   rita();
 }
 
+/* The photographed subject is Kotten: the official figure from skolappar.org
+   (kotten/hej.svg) drawn on the canvas – never a home-drawn one. */
+const kottenBild = new Image();
+kottenBild.onload = () => rita();
+kottenBild.src = 'kotten/hej.svg';
 function ritaKotten(x, y, hgt) {
-  // y = fötternas linje, x = mitten. Kroppen ritas i kod.
-  const s = hgt / 100;
+  // y = fötternas linje, x = mitten.
+  // about as wide as the old figure, and never more than a third of the frame
+  const b = Math.min(hgt * 0.85, W * 0.3);
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(s, s);
   // skugga
   ctx.fillStyle = 'rgba(60,45,25,.18)';
-  ctx.beginPath(); ctx.ellipse(0, 2, 26, 6, 0, 0, Math.PI * 2); ctx.fill();
-  // kropp
-  ctx.fillStyle = '#8A5A33';
-  ctx.beginPath(); ctx.ellipse(0, -26, 22, 26, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#A97245';
-  ctx.beginPath(); ctx.ellipse(0, -26, 17, 21, 0, 0, Math.PI * 2); ctx.fill();
-  // huvud
-  ctx.fillStyle = '#8A5A33';
-  ctx.beginPath(); ctx.arc(0, -68, 22, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#A97245';
-  ctx.beginPath(); ctx.arc(0, -68, 17, 0, Math.PI * 2); ctx.fill();
-  // öron
-  ctx.fillStyle = '#8A5A33';
-  ctx.beginPath(); ctx.ellipse(-16, -86, 6, 8, -0.5, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(16, -86, 6, 8, 0.5, 0, Math.PI * 2); ctx.fill();
-  // ögon
-  ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.arc(-7, -70, 6, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(7, -70, 6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#2C2A26';
-  ctx.beginPath(); ctx.arc(-5, -70, 3, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(9, -70, 3, 0, Math.PI * 2); ctx.fill();
-  // mun
-  ctx.strokeStyle = '#5C3A20'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(1, -60, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x, y + b * 0.02, b * 0.26, b * 0.05, 0, 0, Math.PI * 2); ctx.fill();
+  // the feet sit at about 116/120 of the official image's height
+  if (kottenBild.complete && kottenBild.naturalWidth) ctx.drawImage(kottenBild, x - b / 2, y - b * 0.97, b, b);
   ctx.restore();
 }
 
