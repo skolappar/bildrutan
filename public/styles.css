@@ -69,7 +69,8 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 #rutaText{font-size:1.3rem;font-weight:700;margin:.3rem 0}
 #rutaSiffra{font-size:1.05rem;color:var(--damp);margin:.2rem 0 .6rem}
 #serie{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 auto 14px;max-width:620px}
-#serie img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--kant);display:block}
+#serie{align-items:center}
+#serie img{width:100%;height:auto;border-radius:6px;border:1px solid var(--kant);display:block}
 #rutaKnapp{min-height:64px;min-width:200px;font-size:1.5rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 30px}
 
 @media (prefers-reduced-motion: reduce){
@@ -81,7 +82,8 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
   #kotte{width:38px;height:38px}
   #taBild{font-size:1.15rem}
   #rutnat{min-width:92px;font-size:.95rem}
-  #serie{grid-template-columns:repeat(3,1fr)}
+  /* the frame is tall on a phone: five narrow thumbnails show the whole picture, Kotten included */
+  #serie{grid-template-columns:repeat(5,1fr);gap:4px}
 }
 @media (max-height:640px){
   #scen{min-height:130px}
